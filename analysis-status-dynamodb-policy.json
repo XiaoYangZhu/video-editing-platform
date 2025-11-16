@@ -1,0 +1,26 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:GetItem",
+                "dynamodb:UpdateItem",
+                "dynamodb:Query"
+            ],
+            "Resource": [
+                "arn:aws:dynamodb:us-west-2:993602015689:table/video-editing-platform-video-jobs-dev",
+                "arn:aws:dynamodb:us-west-2:993602015689:table/video-editing-platform-video-jobs-dev/index/*"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "lambda:InvokeFunction"
+            ],
+            "Resource": [
+                "arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-extract-dev"
+            ]
+        }
+    ]
+}

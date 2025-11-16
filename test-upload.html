@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Upload API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Video Upload API</h1>
+    <p>API Endpoint: <strong id="apiEndpoint"></strong></p>
+    
+    <div>
+        <input type="file" id="fileInput" accept="video/*">
+        <br>
+        <button onclick="testUpload()">Test Upload Initiate</button>
+    </div>
+    
+    <div id="result"></div>
+
+    <script>
+        const API_ENDPOINT = 'https://0g7f16nw1e.execute-api.us-west-2.amazonaws.com/dev/';
+        document.getElementById('apiEndpoint').textContent = API_ENDPOINT;
+
+        async function testUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const resultDiv = document.getElementById('result');
+            
+            if (!fileInput.files || !fileInput.files[0]) {
+                resultDiv.innerHTML = '<div class="error">Please select a file first</div>';
+                return;
+            }
+
+            const file = fileInput.files[0];
+            
+            resultDiv.innerHTML = '<div>Testing upload initiate...</div>';
+
+            try {
+                // Step 1: Initiate upload
+                console.log('Calling API:', API_ENDPOINT + 'upload/initiate');
+                const response = await fetch(API_ENDPOINT + 'upload/initiate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        fileName: file.name,
+                        fileSize: file.size,
+                        contentType: file.type
+                    })
+                });
+
+                console.log('Response status:', response.status);
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                if (!response.ok) {
+                    throw new Error(JSON.stringify(data, null, 2));
+                }
+
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <strong>✓ Success!</strong><br><br>
+                        <strong>Video ID:</strong> ${data.videoId}<br>
+                        <strong>Upload URL:</strong> ${data.uploadUrl}<br>
+                        <strong>File:</strong> ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)<br><br>
+                        <strong>Full Response:</strong><br>
+                        ${JSON.stringify(data, null, 2)}
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>✗ Error!</strong><br><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

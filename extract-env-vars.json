@@ -1,0 +1,8 @@
+{
+  "Variables": {
+    "VIDEO_BUCKET": "video-editing-platform-videos-993602015689-dev",
+    "DYNAMODB_TABLE": "video-editing-platform-video-jobs-dev",
+    "SYNTHESIZE_LAMBDA_ARN": "arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-synthesize-dev",
+    "MEDIACONVERT_ROLE_ARN": "arn:aws:iam::993602015689:role/video-editing-platform-mediaconvert-role-dev"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "environments": {
+    "dev": {
+      "projectName": "video-editing-platform",
+      "environment": "dev",
+      "videoRetentionDays": 7,
+      "maxVideoSizeGB": 5,
+      "statusPollingIntervalSeconds": 2,
+      "enableCloudFrontLogging": false,
+      "enablePointInTimeRecovery": false,
+      "cloudFrontPriceClass": "PRICE_CLASS_100"
+    },
+    "staging": {
+      "projectName": "video-editing-platform",
+      "environment": "staging",
+      "videoRetentionDays": 14,
+      "maxVideoSizeGB": 5,
+      "statusPollingIntervalSeconds": 2,
+      "enableCloudFrontLogging": true,
+      "enablePointInTimeRecovery": false,
+      "cloudFrontPriceClass": "PRICE_CLASS_100"
+    },
+    "prod": {
+      "projectName": "video-editing-platform",
+      "environment": "prod",
+      "videoRetentionDays": 30,
+      "maxVideoSizeGB": 10,
+      "statusPollingIntervalSeconds": 3,
+      "enableCloudFrontLogging": true,
+      "enablePointInTimeRecovery": true,
+      "cloudFrontPriceClass": "PRICE_CLASS_ALL"
+    }
+  }
+}

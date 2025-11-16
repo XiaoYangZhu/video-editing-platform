@@ -1,0 +1,43 @@
+Video Intelligent Editing Platform - Deployment Summary
+========================================
+Stack: video-editing-platform-dev
+Generated: Fri Nov 14 20:22:51 CST 2025
+Region: us-west-2
+
+ESSENTIAL ENDPOINTS
+========================================
+Frontend URL: https://d2ifp4dzknudks.cloudfront.net
+API Endpoint: https://0g7f16nw1e.execute-api.us-west-2.amazonaws.com/dev/
+
+STORAGE RESOURCES
+========================================
+Video Bucket: video-editing-platform-videos-993602015689-dev
+Frontend Bucket: video-editing-platform-frontend-993602015689-dev
+DynamoDB Table: video-editing-platform-video-jobs-dev
+
+CLOUDFRONT
+========================================
+Distribution ID: EWMUHQ5HBH3JL
+Domain Name: d2ifp4dzknudks.cloudfront.net
+
+LAMBDA FUNCTIONS
+========================================
+Upload: arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-upload-dev
+Analysis: arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-analysis-dev
+Extract: arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-extract-dev
+Synthesize: arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-synthesize-dev
+Status: arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-status-dev
+
+NEXT STEPS
+========================================
+1. Copy frontend config:
+   cp ./outputs/video-editing-platform-dev-frontend.env ../frontend/.env.local
+
+2. Build and deploy frontend:
+   cd ../frontend && npm install && npm run build
+
+3. Access the application:
+   Open the Frontend URL in your browser
+
+4. View logs:
+   aws logs tail /aws/lambda/video-editing-platform-dev-UploadLambda --follow

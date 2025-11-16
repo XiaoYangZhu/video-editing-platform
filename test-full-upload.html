@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Full Upload Flow</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #007bff;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .step {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Full Upload Flow (with S3 Upload)</h1>
+    <p>API Endpoint: <strong id="apiEndpoint"></strong></p>
+    
+    <div class="step">
+        <div class="step-title">Step 1: Select Video File</div>
+        <input type="file" id="fileInput" accept="video/*">
+        <div id="fileInfo"></div>
+    </div>
+
+    <div class="step">
+        <div class="step-title">Step 2: Initiate Upload</div>
+        <button id="initiateBtn" onclick="initiateUpload()" disabled>Initiate Upload</button>
+        <div id="initiateResult"></div>
+    </div>
+
+    <div class="step">
+        <div class="step-title">Step 3: Upload to S3</div>
+        <button id="uploadBtn" onclick="uploadToS3()" disabled>Upload to S3</button>
+        <div id="uploadProgress"></div>
+        <div id="uploadResult"></div>
+    </div>
+
+    <script>
+        const API_ENDPOINT = 'https://0g7f16nw1e.execute-api.us-west-2.amazonaws.com/dev/';
+        document.getElementById('apiEndpoint').textContent = API_ENDPOINT;
+
+        let selectedFile = null;
+        let uploadData = null;
+
+        // Handle file selection
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            selectedFile = e.target.files[0];
+            if (selectedFile) {
+                document.getElementById('fileInfo').innerHTML = `
+                    <div class="info">
+                        <strong>Selected:</strong> ${selectedFile.name}<br>
+                        <strong>Size:</strong> ${(selectedFile.size / 1024 / 1024).toFixed(2)} MB<br>
+                        <strong>Type:</strong> ${selectedFile.type}
+                    </div>
+                `;
+                document.getElementById('initiateBtn').disabled = false;
+            }
+        });
+
+        async function initiateUpload() {
+            const resultDiv = document.getElementById('initiateResult');
+            
+            if (!selectedFile) {
+                resultDiv.innerHTML = '<div class="error">Please select a file first</div>';
+                return;
+            }
+
+            resultDiv.innerHTML = '<div class="info">Calling API to initiate upload...</div>';
+            document.getElementById('initiateBtn').disabled = true;
+
+            try {
+                console.log('Calling API:', API_ENDPOINT + 'upload/initiate');
+                const response = await fetch(API_ENDPOINT + 'upload/initiate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        fileName: selectedFile.name,
+                        fileSize: selectedFile.size,
+                        contentType: selectedFile.type
+                    })
+                });
+
+                console.log('Response status:', response.status);
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                if (!response.ok) {
+                    throw new Error(JSON.stringify(data, null, 2));
+                }
+
+                uploadData = data;
+
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <strong>✓ Upload Initiated!</strong><br><br>
+                        <strong>Video ID:</strong> ${data.videoId}<br>
+                        <strong>Upload URL:</strong> ${data.uploadUrl}<br><br>
+                        <strong>Fields:</strong><br>
+                        ${JSON.stringify(data.uploadFields, null, 2)}
+                    </div>
+                `;
+
+                document.getElementById('uploadBtn').disabled = false;
+
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>✗ Error!</strong><br><br>
+                        ${error.message}
+                    </div>
+                `;
+                document.getElementById('initiateBtn').disabled = false;
+            }
+        }
+
+        function uploadToS3() {
+            if (!uploadData || !selectedFile) {
+                document.getElementById('uploadResult').innerHTML = 
+                    '<div class="error">Please initiate upload first</div>';
+                return;
+            }
+
+            const progressDiv = document.getElementById('uploadProgress');
+            const resultDiv = document.getElementById('uploadResult');
+            
+            progressDiv.innerHTML = `
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+                </div>
+            `;
+            resultDiv.innerHTML = '<div class="info">Uploading to S3...</div>';
+            document.getElementById('uploadBtn').disabled = true;
+
+            const formData = new FormData();
+            
+            // Add all fields from presigned URL (order matters!)
+            Object.entries(uploadData.uploadFields).forEach(([key, value]) => {
+                formData.append(key, value);
+            });
+            
+            // Add file last
+            formData.append('file', selectedFile);
+
+            const xhr = new XMLHttpRequest();
+
+            xhr.upload.addEventListener('progress', (event) => {
+                if (event.lengthComputable) {
+                    const progress = Math.round((event.loaded / event.total) * 100);
+                    const progressFill = document.getElementById('progressFill');
+                    if (progressFill) {
+                        progressFill.style.width = progress + '%';
+                        progressFill.textContent = progress + '%';
+                    }
+                }
+            });
+
+            xhr.addEventListener('load', () => {
+                console.log('Upload complete. Status:', xhr.status);
+                console.log('Response:', xhr.responseText);
+                
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            <strong>✓ Upload Successful!</strong><br><br>
+                            <strong>Status:</strong> ${xhr.status}<br>
+                            <strong>Video ID:</strong> ${uploadData.videoId}<br><br>
+                            Your video has been uploaded successfully!
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="error">
+                            <strong>✗ Upload Failed!</strong><br><br>
+                            <strong>Status:</strong> ${xhr.status}<br>
+                            <strong>Response:</strong><br>
+                            ${xhr.responseText || 'No response body'}
+                        </div>
+                    `;
+                    document.getElementById('uploadBtn').disabled = false;
+                }
+            });
+
+            xhr.addEventListener('error', () => {
+                console.error('Upload error');
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>✗ Network Error!</strong><br><br>
+                        Upload failed due to network error. Check console for details.
+                    </div>
+                `;
+                document.getElementById('uploadBtn').disabled = false;
+            });
+
+            xhr.addEventListener('abort', () => {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>✗ Upload Aborted!</strong>
+                    </div>
+                `;
+                document.getElementById('uploadBtn').disabled = false;
+            });
+
+            console.log('Uploading to:', uploadData.uploadUrl);
+            console.log('Form data fields:', Object.keys(uploadData.uploadFields));
+            
+            xhr.open('POST', uploadData.uploadUrl);
+            xhr.send(formData);
+        }
+    </script>
+</body>
+</html>

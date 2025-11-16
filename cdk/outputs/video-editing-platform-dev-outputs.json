@@ -1,0 +1,146 @@
+[
+    {
+        "OutputKey": "UploadLambdaRoleArn",
+        "OutputValue": "arn:aws:iam::993602015689:role/video-editing-platform-upload-lambda-role-dev",
+        "Description": "IAM role ARN for Upload Lambda function",
+        "ExportName": "video-editing-platform-UploadLambdaRoleArn-dev"
+    },
+    {
+        "OutputKey": "SynthesizeLambdaArn",
+        "OutputValue": "arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-synthesize-dev",
+        "Description": "Synthesize Lambda function ARN",
+        "ExportName": "video-editing-platform-SynthesizeLambdaArn-dev"
+    },
+    {
+        "OutputKey": "CloudFrontDistributionDomainName",
+        "OutputValue": "d2ifp4dzknudks.cloudfront.net",
+        "Description": "CloudFront distribution domain name",
+        "ExportName": "video-editing-platform-CloudFrontDomainName-dev"
+    },
+    {
+        "OutputKey": "VideoEditingApiEndpointBF3F5856",
+        "OutputValue": "https://0g7f16nw1e.execute-api.us-west-2.amazonaws.com/dev/"
+    },
+    {
+        "OutputKey": "ProjectName",
+        "OutputValue": "video-editing-platform",
+        "Description": "Project name"
+    },
+    {
+        "OutputKey": "CloudFrontDistributionId",
+        "OutputValue": "EWMUHQ5HBH3JL",
+        "Description": "CloudFront distribution ID",
+        "ExportName": "video-editing-platform-CloudFrontDistributionId-dev"
+    },
+    {
+        "OutputKey": "SynthesizeLambdaRoleArn",
+        "OutputValue": "arn:aws:iam::993602015689:role/video-editing-platform-synthesize-lambda-role-dev",
+        "Description": "IAM role ARN for Synthesize Lambda function",
+        "ExportName": "video-editing-platform-SynthesizeLambdaRoleArn-dev"
+    },
+    {
+        "OutputKey": "ApiEndpoint",
+        "OutputValue": "https://0g7f16nw1e.execute-api.us-west-2.amazonaws.com/dev/",
+        "Description": "API Gateway endpoint URL",
+        "ExportName": "video-editing-platform-ApiEndpoint-dev"
+    },
+    {
+        "OutputKey": "MaxVideoSizeGB",
+        "OutputValue": "5",
+        "Description": "Maximum video size in GB"
+    },
+    {
+        "OutputKey": "StatusLambdaRoleArn",
+        "OutputValue": "arn:aws:iam::993602015689:role/video-editing-platform-status-lambda-role-dev",
+        "Description": "IAM role ARN for Status Lambda function",
+        "ExportName": "video-editing-platform-StatusLambdaRoleArn-dev"
+    },
+    {
+        "OutputKey": "VideoBucketName",
+        "OutputValue": "video-editing-platform-videos-993602015689-dev",
+        "Description": "S3 bucket name for video storage",
+        "ExportName": "video-editing-platform-VideoBucketName-dev"
+    },
+    {
+        "OutputKey": "VideoBucketArn",
+        "OutputValue": "arn:aws:s3:::video-editing-platform-videos-993602015689-dev",
+        "Description": "S3 bucket ARN for video storage",
+        "ExportName": "video-editing-platform-VideoBucketArn-dev"
+    },
+    {
+        "OutputKey": "AnalysisLambdaRoleArn",
+        "OutputValue": "arn:aws:iam::993602015689:role/video-editing-platform-analysis-lambda-role-dev",
+        "Description": "IAM role ARN for Analysis Lambda function",
+        "ExportName": "video-editing-platform-AnalysisLambdaRoleArn-dev"
+    },
+    {
+        "OutputKey": "VideoJobsTableName",
+        "OutputValue": "video-editing-platform-video-jobs-dev",
+        "Description": "DynamoDB table name for job status tracking",
+        "ExportName": "video-editing-platform-VideoJobsTableName-dev"
+    },
+    {
+        "OutputKey": "VideoJobsTableArn",
+        "OutputValue": "arn:aws:dynamodb:us-west-2:993602015689:table/video-editing-platform-video-jobs-dev",
+        "Description": "DynamoDB table ARN for job status tracking",
+        "ExportName": "video-editing-platform-VideoJobsTableArn-dev"
+    },
+    {
+        "OutputKey": "AnalysisLambdaArn",
+        "OutputValue": "arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-analysis-dev",
+        "Description": "Analysis Lambda function ARN",
+        "ExportName": "video-editing-platform-AnalysisLambdaArn-dev"
+    },
+    {
+        "OutputKey": "ExtractLambdaArn",
+        "OutputValue": "arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-extract-dev",
+        "Description": "Extract Lambda function ARN",
+        "ExportName": "video-editing-platform-ExtractLambdaArn-dev"
+    },
+    {
+        "OutputKey": "UploadLambdaArn",
+        "OutputValue": "arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-upload-dev",
+        "Description": "Upload Lambda function ARN",
+        "ExportName": "video-editing-platform-UploadLambdaArn-dev"
+    },
+    {
+        "OutputKey": "FrontendBucketName",
+        "OutputValue": "video-editing-platform-frontend-993602015689-dev",
+        "Description": "S3 bucket name for frontend hosting",
+        "ExportName": "video-editing-platform-FrontendBucketName-dev"
+    },
+    {
+        "OutputKey": "CloudFrontDistributionUrl",
+        "OutputValue": "https://d2ifp4dzknudks.cloudfront.net",
+        "Description": "CloudFront distribution URL for frontend",
+        "ExportName": "video-editing-platform-CloudFrontUrl-dev"
+    },
+    {
+        "OutputKey": "Environment",
+        "OutputValue": "dev",
+        "Description": "Deployment environment"
+    },
+    {
+        "OutputKey": "VideoRetentionDays",
+        "OutputValue": "30",
+        "Description": "Video retention period in days"
+    },
+    {
+        "OutputKey": "StatusLambdaArn",
+        "OutputValue": "arn:aws:lambda:us-west-2:993602015689:function:video-editing-platform-status-dev",
+        "Description": "Status Lambda function ARN",
+        "ExportName": "video-editing-platform-StatusLambdaArn-dev"
+    },
+    {
+        "OutputKey": "ExtractLambdaRoleArn",
+        "OutputValue": "arn:aws:iam::993602015689:role/video-editing-platform-extract-lambda-role-dev",
+        "Description": "IAM role ARN for Extract Lambda function",
+        "ExportName": "video-editing-platform-ExtractLambdaRoleArn-dev"
+    },
+    {
+        "OutputKey": "ApiId",
+        "OutputValue": "0g7f16nw1e",
+        "Description": "API Gateway REST API ID",
+        "ExportName": "video-editing-platform-ApiId-dev"
+    }
+]

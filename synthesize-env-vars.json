@@ -1,0 +1,8 @@
+{
+  "Variables": {
+    "VIDEO_BUCKET": "video-editing-platform-videos-993602015689-dev",
+    "DYNAMODB_TABLE": "video-editing-platform-video-jobs-dev",
+    "SIGNED_URL_EXPIRATION": "3600",
+    "MEDIACONVERT_ROLE_ARN": "arn:aws:iam::993602015689:role/video-editing-platform-mediaconvert-role-dev"
+  }
+}
